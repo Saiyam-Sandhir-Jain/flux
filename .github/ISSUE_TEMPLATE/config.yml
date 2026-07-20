@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💡 General question / discussion
+    url: https://github.com/Saiyam-Sandhir-Jain/flux/discussions
+    about: For "how does X work" or open-ended discussion rather than a specific bug/feature/review. Enable Discussions in repo Settings first, or this link 404s.

@@ -1,0 +1,44 @@
+name: ✨ Feature request
+description: Propose a new node, mode, or capability.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: check `docs/PROJECT.md` §7 (Deferred / future work) —
+        several likely requests (OCR, PDF security/encryption, PDF-to-Office
+        conversion, Web Worker batching) are already planned there with notes
+        on why they're not built yet. If yours is already listed, a 👍 on
+        this repo's existing tracking issue is more useful than a duplicate.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do that the app doesn't support today?
+      description: Describe the task, not just the feature — helps figure out if an existing node's mode field could cover it instead of a new node type.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: shape
+    attributes:
+      label: What shape is this?
+      description: See docs/PROJECT.md §2 for what "one node, one job" means in practice.
+      options:
+        - A new mode on an existing node (e.g. another Convert format)
+        - A genuinely new node type
+        - A change to how the graph/connections work
+        - A change to the executor (parallel/sequential, batching)
+        - Something backend-side
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior (optional)
+      description: If you have a concrete idea of the fields/handles/run() shape, sketch it here — see docs/PROJECT.md §8 "How to add a node".
+    validations:
+      required: false

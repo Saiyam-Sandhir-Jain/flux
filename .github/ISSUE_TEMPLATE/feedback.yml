@@ -1,0 +1,40 @@
+name: 💬 Feedback
+description: General thoughts — UX friction, naming, what's confusing, what you liked.
+title: "feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For "this is broken" use 🐛 Bug report, and for "add X" use ✨ Feature
+        request instead — this one's for everything in between: "the
+        Crop node's rectangle mode was confusing until I read the tooltip,"
+        "I didn't realize Merge needs edge order to matter," etc. Not
+        actionable in the strict bug/feature sense, but genuinely useful.
+
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What's on your mind
+    validations:
+      required: true
+
+  - type: dropdown
+    id: sentiment
+    attributes:
+      label: Overall take
+      options:
+        - Mostly positive
+        - Mixed
+        - Mostly critical
+        - Just an observation, no strong feeling either way
+    validations:
+      required: false
+
+  - type: input
+    id: context
+    attributes:
+      label: What were you doing when this came up?
+      placeholder: e.g. "building a batch-watermark-then-compress pipeline for the first time"
+    validations:
+      required: false

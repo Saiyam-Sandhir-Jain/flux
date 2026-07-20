@@ -1,0 +1,51 @@
+name: 🔍 Review request
+description: Ask for a look at a design decision, an approach, or a chunk of code before (or instead of) opening a PR.
+title: "review: "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this for "does this approach make sense before I build it" or
+        "can someone sanity-check this" — as opposed to a PR, which is for
+        code that's ready to merge. Especially useful for anything touching
+        `utils/executor.js`, `ui.js`'s `isValidConnection`, or the
+        cardinality rules in `nodes/definitions/shared.js` — per
+        `CONTRIBUTING.md`, those three are where a subtle mistake becomes
+        silent data corruption instead of a visible error.
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of review
+      options:
+        - Design/approach — before writing code
+        - Code — already written, not yet a PR (link or paste below)
+        - Architecture — bigger change to how a whole piece works
+        - Docs — is this explanation clear/correct
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What you'd like eyes on
+      description: Link to a branch/commit/gist, or paste the relevant snippet.
+    validations:
+      required: true
+
+  - type: textarea
+    id: concerns
+    attributes:
+      label: Specific concerns (optional)
+      description: What you're personally unsure about — makes the review faster and more useful than "thoughts?"
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Relevant context
+      description: Related section of docs/PROJECT.md, prior discussion, or issue this follows up on.
+    validations:
+      required: false

@@ -1,0 +1,64 @@
+name: 🐛 Bug report
+description: Something in the editor or backend doesn't work the way docs/PROJECT.md says it should.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead.
+      placeholder: |
+        1. Dragged a Merge node, connected two Input nodes into it...
+        2. Expected the output to contain both files in edge order...
+        3. Instead...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where in the app
+      options:
+        - Canvas / node graph (drag, connect, delete)
+        - Connection validation (cardinality, cycles)
+        - Execution / run (utils/executor.js)
+        - A specific node's processing logic
+        - Backend (/pipelines/parse)
+        - Theming / UI
+        - Build / dev server
+        - Something else
+    validations:
+      required: true
+
+  - type: input
+    id: node-types
+    attributes:
+      label: Node type(s) involved (if applicable)
+      placeholder: e.g. Merge, Compress, Split
+    validations:
+      required: false
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Smallest pipeline graph that reproduces it. A screenshot of the canvas is fine.
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Browser + version, OS, and whether this is npm run dev or a Vercel deploy
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked docs/PROJECT.md to confirm this isn't documented as intentional behavior (e.g. flip-on-PDF being a documented no-op).
+          required: true
