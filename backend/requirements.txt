@@ -1,0 +1,9 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+python-dotenv==1.0.1
+
+# Added ahead of the auth/persistence pass (see docs/SUPABASE.md).
+# Not imported by main.py yet — installed now so the environment is
+# ready when that lands.
+supabase==2.5.1
